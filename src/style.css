@@ -1,0 +1,749 @@
+
+/* =========================================
+   MICONTROL - ESTILOS GENERALES
+   ========================================= */
+
+/* Variables principales del diseño.
+   Puedes cambiar estos valores para modificar
+   la apariencia de toda la aplicación. */
+
+:root {
+    --fondo: #0b1120;
+    --panel: #131e30;
+    --panel-secundario: #1a2940;
+    --borde: #26364e;
+
+    --azul: #3b82f6;
+    --azul-claro: #60a5fa;
+
+    --verde: #34d399;
+    --rojo: #fb7185;
+
+    --texto: #f1f5f9;
+    --texto-secundario: #94a3b8;
+
+    --radio: 16px;
+}
+
+/* Reinicio de estilos */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+/* Elementos generales */
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--azul-claro);
+    outline-offset: 3px;
+}
+
+#app {
+    min-height: 100vh;
+}
+
+/* =========================================
+   ESTRUCTURA PRINCIPAL
+   ========================================= */
+
+.app-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 28px 24px 110px;
+}
+
+/* Encabezado */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    background: #1d3b66;
+    color: var(--azul-claro);
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.brand h1 {
+    font-size: 23px;
+}
+
+.brand p {
+    color: var(--texto-secundario);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.header-date {
+    color: var(--texto-secundario);
+    font-size: 13px;
+}
+
+/* Títulos de sección */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+}
+
+.section-heading p {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* =========================================
+   TARJETA PRINCIPAL DE SALDO
+   ========================================= */
+
+.balance-card {
+    background: linear-gradient(135deg, #1d4b86, #172d4b 75%);
+    border: 1px solid #345c89;
+    border-radius: 22px;
+    padding: 28px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+}
+
+.balance-card::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: #60a5fa;
+    opacity: 0.08;
+    right: -55px;
+    top: -65px;
+}
+
+.balance-label {
+    color: #cbdcf2;
+    font-size: 13px;
+}
+
+.balance-amount {
+    font-size: clamp(30px, 6vw, 42px);
+    margin: 14px 0 22px;
+    font-weight: 700;
+}
+
+.balance-footer {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.balance-footer span {
+    display: block;
+    color: #cbdcf2;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.balance-footer strong {
+    font-size: 16px;
+}
+
+/* =========================================
+   TARJETAS DE INGRESOS Y GASTOS
+   ========================================= */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.summary-card {
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 22px;
+}
+
+.summary-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.summary-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.income-icon {
+    background: #123d37;
+    color: var(--verde);
+}
+
+.expense-icon {
+    background: #492635;
+    color: var(--rojo);
+}
+
+.summary-card p {
+    color: var(--texto-secundario);
+    font-size: 13px;
+}
+
+.summary-card h3 {
+    font-size: 25px;
+    margin-top: 8px;
+}
+
+.income-text {
+    color: var(--verde);
+}
+
+.expense-text {
+    color: var(--rojo);
+}
+
+/* =========================================
+   MOVIMIENTOS
+   ========================================= */
+
+.transactions-section {
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 22px;
+}
+
+.transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.transaction-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.transaction-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.transaction-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--panel-secundario);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 19px;
+}
+
+.transaction-info h4 {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.transaction-info p {
+    font-size: 12px;
+    color: var(--texto-secundario);
+    margin-top: 5px;
+}
+
+.transaction-amount {
+    font-weight: bold;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 30px 12px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+}
+
+/* =========================================
+   BOTONES
+   ========================================= */
+
+.primary-button {
+    background: var(--azul);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    color: white;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.primary-button:hover {
+    background: #2563eb;
+}
+
+.secondary-button {
+    background: var(--panel-secundario);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    padding: 11px 16px;
+    border-radius: 10px;
+}
+
+/* =========================================
+   FORMULARIO MODAL
+   ========================================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    z-index: 100;
+}
+
+.modal {
+    width: 100%;
+    max-width: 440px;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    padding: 25px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.close-button {
+    background: transparent;
+    border: none;
+    color: var(--texto-secundario);
+    font-size: 24px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.form-actions button {
+    flex: 1;
+}
+
+/* =========================================
+   NAVEGACIÓN INFERIOR
+   ========================================= */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+
+    background: rgba(19, 30, 48, 0.96);
+    border-top: 1px solid var(--borde);
+
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 8px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+
+    backdrop-filter: blur(15px);
+}
+
+.nav-button {
+    border: none;
+    background: transparent;
+    color: var(--texto-secundario);
+    padding: 8px 18px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+}
+
+.nav-button span:first-child {
+    font-size: 19px;
+}
+
+.nav-button.active {
+    background: #1d3b66;
+    color: var(--azul-claro);
+}
+
+/* Mensajes de confirmación */
+
+.toast {
+    position: fixed;
+    bottom: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #164e3e;
+    color: #d1fae5;
+    padding: 13px 20px;
+    border-radius: 12px;
+    z-index: 200;
+    font-size: 13px;
+    box-shadow: 0 5px 25px #0005;
+}
+
+/* =========================================
+   RESPONSIVE: TABLET Y CELULAR
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .app-container {
+        padding: 22px 16px 110px;
+    }
+
+    .header {
+        margin-bottom: 26px;
+    }
+
+    .header-date {
+        display: none;
+    }
+
+    .balance-card {
+        padding: 23px;
+    }
+
+    .summary-grid {
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 15px;
+    }
+
+    .summary-card h3 {
+        font-size: 19px;
+    }
+
+    .bottom-nav {
+        gap: 0;
+        justify-content: space-around;
+    }
+
+    .nav-button {
+        padding: 8px 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    .nav-button {
+        font-size: 10px;
+        padding: 7px 5px;
+    }
+
+    .balance-footer {
+        gap: 16px;
+    }
+}
+
+/* =========================================
+   ETAPA 5 - CRUD Y ESTADÍSTICAS
+   ========================================= */
+
+/* Controles de búsqueda y filtros */
+
+.filters-container {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.filters-container input,
+.filters-container select {
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    color: var(--texto);
+    padding: 12px;
+    border-radius: 10px;
+    min-width: 150px;
+    flex: 1;
+}
+
+/* Botones de editar y eliminar */
+
+.transaction-actions {
+    display: flex;
+    gap: 7px;
+    margin-left: 10px;
+}
+
+.action-button {
+    background: var(--panel-secundario);
+    color: var(--texto-secundario);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+.action-button:hover {
+    color: var(--azul-claro);
+    border-color: var(--azul);
+}
+
+.delete-button:hover {
+    color: var(--rojo);
+    border-color: var(--rojo);
+}
+
+/* Contenedor de estadísticas */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stats-card {
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 20px;
+}
+
+.stats-card p {
+    color: var(--texto-secundario);
+    font-size: 13px;
+}
+
+.stats-card h3 {
+    font-size: 23px;
+    margin-top: 12px;
+}
+
+/* Gráfica de barras */
+
+.chart-container {
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.chart-bars {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: 35px;
+    height: 210px;
+    padding-top: 20px;
+}
+
+.chart-column {
+    flex: 1;
+    max-width: 120px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    gap: 10px;
+}
+
+.chart-value {
+    font-size: 11px;
+    color: var(--texto-secundario);
+    text-align: center;
+}
+
+.chart-bar {
+    width: 65%;
+    min-height: 3px;
+    border-radius: 9px 9px 2px 2px;
+    transition: height 0.3s ease;
+}
+
+.chart-bar.income {
+    background: linear-gradient(to top, #059669, #34d399);
+}
+
+.chart-bar.expense {
+    background: linear-gradient(to top, #e11d48, #fb7185);
+}
+
+.chart-label {
+    font-size: 12px;
+    color: var(--texto-secundario);
+}
+
+/* Distribución por categorías */
+
+.category-row {
+    margin-top: 20px;
+}
+
+.category-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.category-track {
+    background: var(--panel-secundario);
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.category-progress {
+    background: var(--azul);
+    height: 100%;
+    border-radius: 20px;
+}
+
+/* Configuración */
+
+.settings-card {
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 22px;
+    margin-bottom: 15px;
+}
+
+.settings-card p {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .stats-grid {
+        gap: 10px;
+    }
+
+    .stats-card {
+        padding: 15px;
+    }
+
+    .stats-card h3 {
+        font-size: 18px;
+    }
+
+    .filters-container {
+        flex-direction: column;
+    }
+
+    .filters-container input,
+    .filters-container select {
+        width: 100%;
+    }
+
+    .transaction-actions {
+        flex-direction: column;
+    }
+
+    .transaction-item {
+        align-items: flex-start;
+    }
+
+    .chart-bars {
+        gap: 20px;
+    }
+}
